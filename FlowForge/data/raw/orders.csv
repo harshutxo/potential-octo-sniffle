@@ -1,0 +1,6 @@
+order_id,customer_id,order_date,amount,status
+1001,c001,2026-05-01,120.50,paid
+1002,c002,2026-05-01,80.00,paid
+1003,c003,2026-05-02,42.25,refunded
+1004,c001,2026-05-02,210.00,paid
+

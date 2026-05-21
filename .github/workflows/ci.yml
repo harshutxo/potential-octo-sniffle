@@ -1,0 +1,27 @@
+name: portfolio-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project: [AtlasRAG, MemoMate, FlowForge, PulsePredict, OpsPilot]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          cd ${{ matrix.project }}
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run tests
+        run: |
+          cd ${{ matrix.project }}
+          pytest -q
+
